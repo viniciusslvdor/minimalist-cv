@@ -66,5 +66,5 @@ const CV = {
     },
   ],
 
-  updatedAt: "June 2026",
+  updatedAt: "December 2026",
 };
