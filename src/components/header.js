@@ -90,6 +90,7 @@ export function buildHeader(d) {
 
   const photoSrc = d.photo || "assets/images/photo.jpg";
   const photoImg = document.createElement("img");
+  photoImg.fetchPriority = "high";
   photoImg.src       = photoSrc;
   photoImg.alt       = d.name || "Profile photo";
   photoImg.className = "cv-photo";

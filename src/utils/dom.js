@@ -38,6 +38,7 @@ export function buildEntry(item) {
     try {
       const domain = new URL(item.url).hostname;
       const favicon = document.createElement("img");
+      favicon.loading   = "lazy";
       favicon.src       = `https://icon.horse/icon/${domain}`;
       favicon.alt       = "";
       favicon.className = "entry-favicon";
