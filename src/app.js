@@ -11,11 +11,7 @@ import { buildFooter } from "./components/footer.js";
 
   const root = document.getElementById("cv");
   const d = CV;
-  const storedTheme = localStorage.getItem("cv-theme");
-  const systemTheme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-  const initialTheme = "light";
 
-  document.body.setAttribute("data-theme", initialTheme);
   document.title = "Minimalist CV";
 
   const themeToggle = document.getElementById("theme-switch");
@@ -23,7 +19,7 @@ import { buildFooter } from "./components/footer.js";
   function setTheme(theme) {
     document.body.setAttribute("data-theme", theme);
     document.body.classList.toggle("darkmode", theme === "dark");
-    localStorage.setItem("cv-theme", theme);
+    try { localStorage.setItem("cv-theme", theme); } catch (_) {}
     if (themeToggle) {
       themeToggle.setAttribute("aria-pressed", String(theme === "dark"));
     }
@@ -36,7 +32,7 @@ import { buildFooter } from "./components/footer.js";
     });
   }
 
-  setTheme(initialTheme);
+  setTheme(document.body.getAttribute("data-theme"));
 
   const parts = [
     buildHeader(d),
